@@ -50,11 +50,11 @@ export default function LoginPage() {
     e.preventDefault();
     if (busy) return;
     if (!username.trim() || !password) {
-      setError('Введите имя пользователя и пароль.');
+      setError('Enter your username and password.');
       return;
     }
     if (needTotp && !TOTP_RE.test(totp)) {
-      setError('Введите 6-значный код из приложения-аутентификатора.');
+      setError('Enter the 6-digit code from your authenticator app.');
       totpRef.current?.focus();
       return;
     }
@@ -78,14 +78,14 @@ export default function LoginPage() {
   };
 
   return (
-    <AuthLayout title="Вход" subtitle={needTotp ? 'Для этой учётной записи включена двухфакторная аутентификация.' : undefined}>
+    <AuthLayout title="Sign in" subtitle={needTotp ? 'Two-factor authentication is on for this account.' : undefined}>
       <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
         {error && (
           <div className="alert alert-danger" role="alert">
             {error}
           </div>
         )}
-        <Field label="Имя пользователя">
+        <Field label="Username">
           <TextInput
             ref={userRef}
             name="username"
@@ -99,7 +99,7 @@ export default function LoginPage() {
             readOnly={needTotp}
           />
         </Field>
-        <Field label="Пароль">
+        <Field label="Password">
           <TextInput
             type="password"
             name="password"
@@ -110,7 +110,7 @@ export default function LoginPage() {
           />
         </Field>
         {needTotp && (
-          <Field label="Код подтверждения" help="Откройте приложение-аутентификатор и введите текущий 6-значный код.">
+          <Field label="Authentication code" help="Open your authenticator app and enter the current 6-digit code.">
             <TextInput
               ref={totpRef}
               name="totp"
@@ -125,7 +125,7 @@ export default function LoginPage() {
           </Field>
         )}
         <Button type="submit" variant="primary" size="lg" block loading={busy}>
-          {needTotp ? 'Подтвердить и войти' : 'Sign in'}
+          {needTotp ? 'Verify and sign in' : 'Sign in'}
         </Button>
         {needTotp && (
           <Button variant="ghost" block onClick={reset}>
