@@ -16,10 +16,10 @@ interface Errors {
 
 export function validateSetup(v: { setupCode: string; username: string; password: string; confirm: string }): Errors {
   const errors: Errors = {};
-  if (!v.setupCode.trim()) errors.setupCode = 'Введите код настройки из журнала контейнера.';
-  if (!v.username.trim()) errors.username = 'Выберите имя пользователя.';
-  if (v.password.length < MIN_PASSWORD) errors.password = `Используйте не менее ${MIN_PASSWORD} символов.`;
-  if (v.confirm !== v.password) errors.confirm = 'Пароли не совпадают.';
+  if (!v.setupCode.trim()) errors.setupCode = 'Enter the setup code from the container logs.';
+  if (!v.username.trim()) errors.username = 'Choose a username.';
+  if (v.password.length < MIN_PASSWORD) errors.password = `Use at least ${MIN_PASSWORD} characters.`;
+  if (v.confirm !== v.password) errors.confirm = "Passwords don't match.";
   return errors;
 }
 
@@ -54,18 +54,18 @@ export default function SetupPage() {
   };
 
   return (
-    <AuthLayout title="Создание учётной записи администратора" subtitle="Первоначальная настройка">
+    <AuthLayout title="Create the admin account" subtitle="First-run setup">
       <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
         <div className="stack-sm">
           <p className="muted small">
-            Чтобы подтвердить, что сервер принадлежит вам, введите одноразовый <strong>код настройки</strong> из журнала контейнера.
+            To prove you own this server, enter the one-time <strong>setup code</strong> printed in the container logs.
           </p>
           <ol className="auth-steps">
             <li>
-              TrueNAS: <strong>Приложения → CTD Relay → Журналы</strong>. Docker: <code>docker compose logs</code> (или <code>docker logs &lt;container&gt;</code>).
+              TrueNAS: <strong>Apps → CTD Relay → Logs</strong>. Docker: <code>docker compose logs</code> (or <code>docker logs &lt;container&gt;</code>).
             </li>
             <li>
-              Найдите строку <code>Setup code: XXXX-XXXX-XXXX</code>. При каждом перезапуске приложения выводится новый код.
+              Find the line <code>Setup code: XXXX-XXXX-XXXX</code>. A new code is printed each time the app restarts.
             </li>
           </ol>
         </div>
@@ -81,7 +81,7 @@ export default function SetupPage() {
             )}
           </div>
         )}
-        <Field label="Код настройки" error={errors.setupCode} required>
+        <Field label="Setup code" error={errors.setupCode} required>
           <TextInput
             className="code-input"
             autoComplete="off"
@@ -94,7 +94,7 @@ export default function SetupPage() {
             onValueChange={setSetupCode}
           />
         </Field>
-        <Field label="Имя администратора" error={errors.username} required>
+        <Field label="Admin username" error={errors.username} required>
           <TextInput
             name="username"
             autoComplete="username"
@@ -105,10 +105,10 @@ export default function SetupPage() {
             onValueChange={setUsername}
           />
         </Field>
-        <Field label="Password" error={errors.password} help={`Не менее ${MIN_PASSWORD} символов. Лучше использовать длинную парольную фразу.`} required>
+        <Field label="Password" error={errors.password} help={`At least ${MIN_PASSWORD} characters. A passphrase works well.`} required>
           <TextInput type="password" name="new-password" autoComplete="new-password" value={password} onValueChange={setPassword} />
         </Field>
-        <Field label="Повторите пароль" error={errors.confirm} required>
+        <Field label="Confirm password" error={errors.confirm} required>
           <TextInput type="password" name="confirm-password" autoComplete="new-password" value={confirm} onValueChange={setConfirm} />
         </Field>
         <Button type="submit" variant="primary" size="lg" block loading={busy}>
