@@ -75,7 +75,7 @@ export default function DestinationsPage() {
     body = dests.error ? (
       <Card>
         <EmptyState
-          title="Couldn't load destinations"
+          title="Не удалось загрузить направления"
           description={dests.error}
           action={
             <Button onClick={dests.reload} loading={dests.loading}>
@@ -87,7 +87,7 @@ export default function DestinationsPage() {
     ) : (
       <Card>
         <div className="row muted">
-          <Spinner size="sm" /> Loading destinations…
+          <Spinner size="sm" /> Загрузка направлений…
         </div>
       </Card>
     );
@@ -96,8 +96,8 @@ export default function DestinationsPage() {
       <Card>
         <EmptyState
           icon={<BroadcastIcon />}
-          title="No destinations yet"
-          description="A destination sends one OBS feed (landscape or vertical) to one platform. Add Twitch, YouTube, Kick or any other platform you stream to."
+          title="Направлений пока нет"
+          description="Направление отправляет один поток OBS (горизонтальный или вертикальный) на одну платформу. Добавьте Twitch, YouTube, Kick или любую другую платформу, на которой ведёте эфир."
           action={addButton}
         />
       </Card>
@@ -119,15 +119,15 @@ export default function DestinationsPage() {
 
   const editInfo = modal?.kind === 'edit' ? infoById.get(modal.dest.platform) : undefined;
   let modalTitle = '';
-  if (modal?.kind === 'add') modalTitle = modal.info ? `Add ${modal.info.name} destination` : 'Add a destination';
-  else if (modal?.kind === 'edit') modalTitle = `Edit ${modal.dest.name}`;
+  if (modal?.kind === 'add') modalTitle = modal.info ? `Добавить направление ${modal.info.name}` : 'Добавить направление';
+  else if (modal?.kind === 'edit') modalTitle = `Изменить ${modal.dest.name}`;
 
   return (
     <div className="page">
       <div className="page-header">
         <div>
-          <h1>Destinations</h1>
-          <p>Each destination sends one OBS feed of this profile to one platform. Turn them on or off at any time.</p>
+          <h1>Направления трансляции</h1>
+          <p>Каждое направление отправляет поток OBS этого профиля на одну платформу. Вы можете включать и отключать направления в любое время.</p>
           <ProfileTag className="page-profile" />
         </div>
         {dests.data && dests.data.length > 0 && addButton}
@@ -135,7 +135,7 @@ export default function DestinationsPage() {
 
       {platforms.error && !platforms.data && (
         <div className="alert alert-warn row-between" role="alert">
-          <span>Couldn't load the platform list: {platforms.error}</span>
+          <span>Не удалось загрузить список платформ: {platforms.error}</span>
           <Button size="sm" onClick={platforms.reload} loading={platforms.loading}>
             Retry
           </Button>
@@ -153,7 +153,7 @@ export default function DestinationsPage() {
       >
         {modal?.kind === 'add' && modal.info === null && (
           <div className="stack">
-            <p className="muted small">Choose where this destination streams to.</p>
+            <p className="muted small">Выберите платформу, на которую будет отправляться трансляция.</p>
             <PlatformPicker platforms={platforms.data ?? []} onPick={(info) => setModal({ kind: 'add', info })} />
           </div>
         )}
@@ -182,8 +182,8 @@ export default function DestinationsPage() {
             />
           ) : platforms.data ? (
             <p className="muted">
-              {platformName(modal.dest.platform)} isn't available on this server any more, so this destination can't be edited. You
-              can still delete it.
+              {platformName(modal.dest.platform)} больше не поддерживается этим сервером, поэтому изменить направление нельзя. Вы
+              по-прежнему можете его удалить.
             </p>
           ) : (
             <div className="row muted">
@@ -229,7 +229,7 @@ function FeedSection({ feed, destinations, infoById, accountById, onEdit, onChan
       aria-label={`${FEED_LABEL[feed]} feed destinations`}
     >
       {destinations.length === 0 ? (
-        <p className="list-empty">Nothing is bound to this feed.</p>
+        <p className="list-empty">К этому потоку пока ничего не подключено.</p>
       ) : (
         <ul className="item-list" style={{ marginTop: 10 }}>
           {destinations.map((d) => (
