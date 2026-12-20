@@ -105,10 +105,10 @@ export function AssetsView({ isAdmin, profiles, data, loadError, onReload, onDel
     <div className="page">
       <div className="page-header">
         <div>
-          <h1>Assets</h1>
+          <h1>Медиафайлы</h1>
           <p>
-            Files the OBS show set-ups use, such as colour LUTs.{' '}
-            {isAdmin ? 'Upload a file, name it and choose which profile it is for.' : 'Only admins can upload or delete files.'}
+            Файлы для оформления трансляций в OBS, например цветовые LUT-профили.{' '}
+            {isAdmin ? 'Загрузите файл, укажите его имя и выберите профиль, для которого он предназначен.' : 'Только администраторы могут загружать и удалять файлы.'}
           </p>
         </div>
       </div>
@@ -118,10 +118,10 @@ export function AssetsView({ isAdmin, profiles, data, loadError, onReload, onDel
       {data === null ? (
         <Card>
           {loadError ? (
-            <EmptyState title="Couldn't load the assets" description={loadError} action={<Button onClick={onReload}>Try again</Button>} />
+            <EmptyState title="Не удалось загрузить медиафайлы" description={loadError} action={<Button onClick={onReload}>Try again</Button>} />
           ) : (
             <div className="row muted">
-              <Spinner size="sm" /> Loading assets…
+              <Spinner size="sm" /> Загрузка медиафайлов…
             </div>
           )}
         </Card>
@@ -148,14 +148,14 @@ export function AssetsList({ data, profiles, isAdmin, onDelete }: AssetsListProp
   const used = storageLine(data.usedBytes, data.quotaBytes);
   const pct = data.quotaBytes > 0 ? Math.min(100, Math.round((data.usedBytes / data.quotaBytes) * 100)) : 0;
   return (
-    <Card title="Library" subtitle={used} className="assets-library">
+    <Card title="Библиотека" subtitle={used} className="assets-library">
       {data.quotaBytes > 0 && (
-        <div className="asset-quota" role="progressbar" aria-label="Storage used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+        <div className="asset-quota" role="progressbar" aria-label="Использовано хранилища" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
           <span style={{ width: `${pct}%` }} />
         </div>
       )}
       {data.items.length === 0 ? (
-        <EmptyState title="No assets yet" description={isAdmin ? 'Drop a .cube or .png file above to add one.' : 'An admin can upload files here.'} />
+        <EmptyState title="Медиафайлов пока нет" description={isAdmin ? 'Перетащите выше файл .cube или .png, чтобы добавить его.' : 'Администратор может загрузить файлы сюда.'} />
       ) : (
         <ul className="item-list asset-list" aria-label="Assets">
           {data.items.map((a) => {
@@ -171,9 +171,9 @@ export function AssetsList({ data, profiles, isAdmin, onDelete }: AssetsListProp
                       {a.usage.some((u) => u.isHead) && <Badge tone="accent">In use</Badge>}
                     </div>
                     <div className="item-sub">
-                      <span>{a.profileId === null ? 'Every profile' : profileName(a.profileId)}</span>
+                      <span>{a.profileId === null ? 'Все профили' : profileName(a.profileId)}</span>
                       <span>{formatBytes(a.size)}</span>
-                      <span>{usage || 'Not used yet'}</span>
+                      <span>{usage || 'Пока не используется'}</span>
                     </div>
                   </div>
                 </div>
@@ -256,7 +256,7 @@ export function UploadCard({ profiles, onUploaded }: { profiles: readonly Profil
   };
 
   return (
-    <Card title="Upload" subtitle={`Drag ${ACCEPTED_EXTENSIONS.join(' or ')} files here.`}>
+    <Card title="Загрузка файлов" subtitle={`Drag ${ACCEPTED_EXTENSIONS.join(' or ')} files here.`}>
       <div
         className={cx('asset-dropzone', dragging && 'is-dragging')}
         data-testid="asset-dropzone"
@@ -289,10 +289,10 @@ export function UploadCard({ profiles, onUploaded }: { profiles: readonly Profil
           {queue.map((u) => (
             <li key={u.key} className="asset-queue-row">
               <div className="asset-queue-fields">
-                <Field label="Name" error={u.status === 'error' && validateAssetName(u.name) ? (validateAssetName(u.name) ?? undefined) : undefined}>
+                <Field label="Имя" error={u.status === 'error' && validateAssetName(u.name) ? (validateAssetName(u.name) ?? undefined) : undefined}>
                   <TextInput value={u.name} maxLength={100} disabled={u.status === 'uploading'} onValueChange={(name) => patch(u.key, { name })} />
                 </Field>
-                <Field label="Type">
+                <Field label="Тип">
                   <Select
                     value={u.kind}
                     disabled={u.status === 'uploading'}
@@ -304,7 +304,7 @@ export function UploadCard({ profiles, onUploaded }: { profiles: readonly Profil
                   <Select
                     value={u.profileId}
                     disabled={u.status === 'uploading'}
-                    options={[{ value: '', label: 'Every profile' }, ...profiles.map((p) => ({ value: p.id, label: p.name }))]}
+                    options={[{ value: '', label: 'Все профили' }, ...profiles.map((p) => ({ value: p.id, label: p.name }))]}
                     onValueChange={(profileId) => patch(u.key, { profileId })}
                   />
                 </Field>
