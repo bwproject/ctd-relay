@@ -32,8 +32,8 @@ export default function ProfilePage() {
     <div className="page page-narrow">
       <div className="page-header">
         <div>
-          <h1>Profile</h1>
-          <p>Your account, stream alerts and sign-in security.</p>
+          <h1>Профиль</h1>
+          <p>Учётная запись, уведомления о трансляциях и безопасность входа.</p>
         </div>
       </div>
       <AccountCard user={user} />
@@ -45,12 +45,12 @@ export default function ProfilePage() {
 }
 
 const NOTIFICATION_STATUS_TEXT: Record<NotificationStatus, { label: string; tone: Tone }> = {
-  granted: { label: 'Allowed', tone: 'success' },
-  default: { label: 'Not allowed yet', tone: 'neutral' },
-  denied: { label: 'Blocked', tone: 'danger' },
-  insecure: { label: 'Needs HTTPS', tone: 'warn' },
-  unavailable: { label: 'Not available here', tone: 'warn' },
-  unsupported: { label: 'Not supported', tone: 'neutral' },
+  granted: { label: 'Разрешены', tone: 'success' },
+  default: { label: 'Пока не разрешены', tone: 'neutral' },
+  denied: { label: 'Заблокированы', tone: 'danger' },
+  insecure: { label: 'Требуется HTTPS', tone: 'warn' },
+  unavailable: { label: 'Недоступны', tone: 'warn' },
+  unsupported: { label: 'Не поддерживаются', tone: 'neutral' },
 };
 
 /** Per-browser takedown alerts (sound, notification, speech). */
@@ -71,30 +71,30 @@ function AlertsCard() {
 
   return (
     <Card
-      title="Alerts"
-      subtitle="Get alerted in this browser when a platform ends your live (for example an Instagram copyright takedown) and when it's back up."
+      title="Уведомления"
+      subtitle="Получайте уведомления в этом браузере, если платформа прервёт трансляцию (например, из-за жалобы на авторские права в Instagram), и когда эфир восстановится."
       actions={
         <Badge tone={enabled ? 'success' : 'neutral'} dot>
-          {enabled ? 'On' : 'Off'}
+          {enabled ? 'Включены' : 'Выключены'}
         </Badge>
       }
     >
       <div className="stack">
         {/* Re-renders when the enable flow (and its permission prompt) finishes: `busy` goes back to false. */}
         <Field
-          label="Alert me"
+          label="Уведомлять меня"
           help="An alarm and a notification for takedowns and failures, a gentle chime when the stream is back up."
           inline
         >
           <Toggle checked={enabled} busy={busy} onChange={setEnabled} />
         </Field>
-        <Field label="Read alerts aloud" help="Uses this device's text-to-speech, like a spoken announcement." inline>
+        <Field label="Озвучивать уведомления" help="Uses this device's text-to-speech, like a spoken announcement." inline>
           <Toggle checked={prefs.speak} disabled={!enabled} onChange={(speak) => setAlertPrefs({ speak })} />
         </Field>
         <div className="alerts-status">
           <div className="row-between">
             <span className="small">
-              Browser notifications: <Badge tone={statusUi.tone}>{statusUi.label}</Badge>
+              Уведомления браузера: <Badge tone={statusUi.tone}>{statusUi.label}</Badge>
             </span>
             {status === 'default' && (
               <Button size="sm" onClick={() => void requestNotificationPermission()}>
