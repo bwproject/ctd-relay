@@ -1,43 +1,39 @@
-# CTD Relay docs
+# Документация CTD Relay
 
-What each guide is for. In the web UI, "extra feeds" are what the API and addresses call *guest
-feeds* (`/guest/<slot>`, `/guest-feeds`).
+Навигация по руководствам проекта. Термин «дополнительные потоки» в интерфейсе также называется гостевыми потоками (guest feeds).
 
-## Running Relay
+## Запуск и настройка
 
-| Guide | For |
-| --- | --- |
-| [INSTALL-TRUENAS.md](INSTALL-TRUENAS.md) | Installing and updating on TrueNAS: backups, the Apps page, rollback |
-| [OBS-SETUP.md](OBS-SETUP.md) | Sending the Landscape and Vertical feeds from OBS |
-| [PLATFORMS.md](PLATFORMS.md) | Each platform's setup and limits (Twitch, YouTube, Kick, Facebook, X, Instagram, TikTok, custom RTMP) |
-| [SECURITY.md](SECURITY.md) | Ports, keys, logins, what is stored where, what never to forward |
-| `RELEASE-vX.Y.Z.md` | The runbook for each release: what changes, backup, update, verify, rollback |
+| Руководство | Описание |
+|---|---|
+| [INSTALL-TRUENAS.md](INSTALL-TRUENAS.md) | Установка и обновление на TrueNAS, резервные копии и откат |
+| [OBS-SETUP.md](OBS-SETUP.md) | Передача горизонтального и вертикального потоков из OBS |
+| [PLATFORMS.md](PLATFORMS.md) | Настройка Twitch, YouTube, Kick, Facebook, X, Instagram, TikTok и RTMP |
+| [SECURITY.md](SECURITY.md) | Порты, ключи, учётные записи, хранение данных и безопасность |
 
-## Features
+## Возможности
 
-| Feature | Guide | For |
-| --- | --- | --- |
-| Extra feeds | [GUEST-FEEDS.md](GUEST-FEEDS.md) | Extra video into Relay (a remote guest, a second camera, another computer) for CTD OBS to use, never sent to platforms by itself |
-| Routes | [GUEST-FEEDS.md → Routing](GUEST-FEEDS.md#routing-sending-an-extra-feed-on) | **Send this feed to…**: an extra feed to a custom RTMP server, or in as a profile's Landscape/Vertical feed |
-| Pull link | [GUEST-FEEDS.md → Pull link](GUEST-FEEDS.md#pull-link-watch-a-feed-in-obs-or-vlc-without-a-server), [PULL-LINK.md](PULL-LINK.md) | An address to watch a feed in a second OBS (Media Source) or VLC; PULL-LINK.md has the measured delay and the low-delay Media Source settings |
-| SRT | [SRT.md](SRT.md) | Ingest and pull links over UDP (one port), with the same keys as RTMP; latency and measured delay |
-| SRTLA | [SRTLA.md](SRTLA.md) | Bonded cellular senders (BELABOX, Moblin) into any feed; the extra UDP port |
-| Feed previews | [PREVIEW.md](PREVIEW.md) | Thumbnails and **Watch** in the web UI |
-| Stream issues | [API.md §17](API.md#17-issues-alerts-when-a-feed-a-stream-or-a-scene-has-a-problem-v116) | What raises an issue and when it clears; the dashboard's issues strip, card badges and 7-day history; §17.7 is the history |
-| Permissions | [API.md §2](API.md#2-authentication), §9.3 and §9.3.1 | Scopes, pairing an app, and adding scopes to an app's existing token (approve in Settings → API) |
-| Feed timing | [API.md §19](API.md#19-feed-timing-v118) | Per-feed timestamps, transit and jitter for CTD OBS to line feeds up |
-| Reports | [REPORTS.md](REPORTS.md) | Stream reports: viewers, chat, leaderboards, issues, the Excel export |
-| Transcoding | [TRANSCODING.md](TRANSCODING.md) | Per-destination re-encoding: off by default, CPU-first, and its limits |
-| Spotify | [SPOTIFY.md](SPOTIFY.md) | Now playing and chat song requests |
+| Возможность | Руководство | Описание |
+|---|---|---|
+| Дополнительные потоки | [GUEST-FEEDS.md](GUEST-FEEDS.md) | Подключение удалённого гостя, второй камеры или другого компьютера |
+| Маршрутизация | [GUEST-FEEDS.md](GUEST-FEEDS.md#routing-sending-an-extra-feed-on) | Отправка дополнительного потока на RTMP-сервер или в профиль |
+| Ссылка просмотра | [PULL-LINK.md](PULL-LINK.md) | Просмотр потока во втором OBS или VLC |
+| SRT | [SRT.md](SRT.md) | Приём и просмотр потоков по SRT |
+| SRTLA | [SRTLA.md](SRTLA.md) | Объединение мобильных подключений BELABOX и Moblin |
+| Предпросмотр | [PREVIEW.md](PREVIEW.md) | Миниатюры и просмотр видео в веб-интерфейсе |
+| Отчёты | [REPORTS.md](REPORTS.md) | Зрители, чат, рейтинги и экспорт Excel |
+| Перекодирование | [TRANSCODING.md](TRANSCODING.md) | Перекодирование для отдельных площадок |
+| Spotify | [SPOTIFY.md](SPOTIFY.md) | Текущая музыка и запросы песен из чата |
 
-## For other CTD apps and developers
+## Для разработчиков и других приложений CTD
 
-| Guide | For |
-| --- | --- |
-| [API-QUICKSTART.md](API-QUICKSTART.md) | The shortest path to calling Relay from another app |
-| [API.md](API.md) | The full external API (v1): routes, events, scopes, errors, changelog |
-| [LIVE-MOBILE-INTEGRATION.md](LIVE-MOBILE-INTEGRATION.md) | How CTD Live mobile connects |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the server is put together |
-| [CONTRACTS.md](CONTRACTS.md) | The files other code depends on, and storage conventions |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | Building, testing (including the real-tool end-to-end scripts) and releasing |
-| [PLAN-native.md](PLAN-native.md) | Plan for running Relay natively on macOS and Windows without Docker (roadmap F4) |
+| Руководство | Описание |
+|---|---|
+| [API-QUICKSTART.md](API-QUICKSTART.md) | Быстрое подключение другого приложения к Relay |
+| [API.md](API.md) | Полная документация внешнего API |
+| [LIVE-MOBILE-INTEGRATION.md](LIVE-MOBILE-INTEGRATION.md) | Подключение CTD Live Mobile |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Архитектура сервера |
+| [CONTRACTS.md](CONTRACTS.md) | Контракты модулей и соглашения о хранении данных |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Сборка, тестирование и выпуск релизов |
+
+> Часть подробных технических руководств пока доступна на английском языке. Перевод остальных документов будет добавляться в эту ветку отдельными файлами, не изменяя оригинальную ветку `main`.
