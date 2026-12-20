@@ -55,8 +55,8 @@ export default function ChatPage() {
     <div className="chat-page">
       <div className="page-header">
         <div>
-          <h1>Чат</h1>
-          <p>Чат со всех платформ этого профиля в режиме просмотра. Новые сообщения отображаются внизу.</p>
+          <h1>Chat</h1>
+          <p>Read-only chat from every platform of this profile, newest at the bottom.</p>
           <ProfileTag className="page-profile" />
         </div>
         <div className="row">
@@ -69,9 +69,9 @@ export default function ChatPage() {
         </div>
       </div>
       {platforms.length > 1 || selected.size > 0 ? (
-        <div className="chips" role="group" aria-label="Фильтр по платформе">
+        <div className="chips" role="group" aria-label="Filter by platform">
           <button type="button" className="chip is-text" aria-pressed={selected.size === 0} onClick={() => setSelected(new Set())}>
-            Все
+            All
           </button>
           {platforms.map((p) => (
             <button key={p.id} type="button" className="chip" aria-pressed={selected.has(p.id)} onClick={() => toggle(p.id)}>
@@ -88,8 +88,8 @@ export default function ChatPage() {
           messages={messages}
           emptyText={
             selected.size > 0
-              ? 'На выбранных платформах пока нет сообщений.'
-              : 'Сообщений пока нет. Здесь появится чат, когда вы начнёте трансляцию на платформах с поддержкой чата.'
+              ? 'No messages from the selected platforms yet.'
+              : 'No chat messages yet. Chat appears here while you are live on platforms with chat support.'
           }
         />
       </Card>
