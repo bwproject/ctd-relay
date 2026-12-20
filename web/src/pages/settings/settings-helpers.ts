@@ -11,18 +11,18 @@ import type { Tone } from '../../components/utils';
 // ---------------------------------------------------------------------------
 
 export const SETTINGS_TABS = [
-  { id: 'general', label: 'Общие' },
+  { id: 'general', label: 'General' },
   { id: 'https', label: 'HTTPS' },
-  { id: 'obs', label: 'Настройка OBS' },
-  { id: 'apps', label: 'Приложения разработчика' },
-  { id: 'users', label: 'Пользователи' },
-  { id: 'overlay', label: 'Оверлей чата' },
+  { id: 'obs', label: 'OBS setup' },
+  { id: 'apps', label: 'Developer apps' },
+  { id: 'users', label: 'Users' },
+  { id: 'overlay', label: 'Chat overlay' },
   { id: 'spotify', label: 'Spotify' },
-  { id: 'transcoding', label: 'Транскодирование' },
+  { id: 'transcoding', label: 'Transcoding' },
   { id: 'api', label: 'API' },
-  { id: 'audit', label: 'Журнал аудита' },
-  { id: 'advanced', label: 'Дополнительно' },
-  { id: 'about', label: 'О программе' },
+  { id: 'audit', label: 'Audit log' },
+  { id: 'advanced', label: 'Advanced' },
+  { id: 'about', label: 'About' },
 ] as const;
 
 export type SettingsTabId = (typeof SETTINGS_TABS)[number]['id'];
@@ -58,7 +58,7 @@ const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['second', 1],
 ];
 
-const relativeFormat = new Intl.RelativeTimeFormat('ru', { numeric: 'auto' });
+const relativeFormat = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
 
 /** "in 5 days", "3 hours ago", "now" — or `fallback` when the timestamp is missing/invalid. */
 export function relativeTime(iso: string | null | undefined, now: number, fallback = '—'): string {
