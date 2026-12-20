@@ -25,18 +25,18 @@ export interface RouteDef {
 }
 
 export const ROUTES: readonly RouteDef[] = [
-  { name: 'dashboard', path: '/', label: 'Обзор', adminOnly: false, nav: true },
-  { name: 'chat', path: '/chat', label: 'Чат', adminOnly: false, nav: true },
-  { name: 'reports', path: '/reports', label: 'Отчёты', adminOnly: false, nav: true },
-  { name: 'destinations', path: '/destinations', label: 'Трансляции', adminOnly: true, nav: true },
-  { name: 'accounts', path: '/accounts', label: 'Аккаунты', adminOnly: true, nav: true },
-  { name: 'assets', path: '/assets', label: 'Медиафайлы', adminOnly: false, nav: true },
-  { name: 'settings', path: '/settings', label: 'Настройки', adminOnly: true, nav: true },
+  { name: 'dashboard', path: '/', label: 'Dashboard', adminOnly: false, nav: true },
+  { name: 'chat', path: '/chat', label: 'Chat', adminOnly: false, nav: true },
+  { name: 'reports', path: '/reports', label: 'Reports', adminOnly: false, nav: true },
+  { name: 'destinations', path: '/destinations', label: 'Destinations', adminOnly: true, nav: true },
+  { name: 'accounts', path: '/accounts', label: 'Accounts', adminOnly: true, nav: true },
+  { name: 'assets', path: '/assets', label: 'Assets', adminOnly: false, nav: true },
+  { name: 'settings', path: '/settings', label: 'Settings', adminOnly: true, nav: true },
   // Streaming profiles (reached from the profile switcher and Settings, not the main nav).
-  { name: 'profiles', path: '/profiles', label: 'Профили', adminOnly: true, nav: false },
-  { name: 'profile', path: '/profile', label: 'Профиль', adminOnly: false, nav: true },
-  { name: 'login', path: '/login', label: 'Вход', adminOnly: false, nav: false },
-  { name: 'setup', path: '/setup', label: 'Первоначальная настройка', adminOnly: false, nav: false },
+  { name: 'profiles', path: '/profiles', label: 'Profiles', adminOnly: true, nav: false },
+  { name: 'profile', path: '/profile', label: 'Profile', adminOnly: false, nav: true },
+  { name: 'login', path: '/login', label: 'Sign in', adminOnly: false, nav: false },
+  { name: 'setup', path: '/setup', label: 'Setup', adminOnly: false, nav: false },
 ];
 
 const BY_PATH = new Map(ROUTES.map((r) => [r.path, r]));
