@@ -41,11 +41,11 @@ export default function SettingsPage() {
     <div className="page">
       <div className="page-header">
         <div>
-          <h1>Settings</h1>
-          <p>Server, security, OBS and API configuration. OBS setup, the chat overlay and Spotify are per profile; the rest is shared.</p>
+          <h1>Настройки</h1>
+          <p>Настройки сервера, безопасности, OBS и API. Настройка OBS, оверлей чата и Spotify задаются отдельно для каждого профиля; остальные параметры общие.</p>
         </div>
         <Link to="/profiles" className={buttonClass('secondary', 'sm')}>
-          <LayersIcon width={16} height={16} /> Streaming profiles
+          <LayersIcon width={16} height={16} /> Профили трансляций
         </Link>
       </div>
       <Tabs
@@ -53,7 +53,7 @@ export default function SettingsPage() {
         value={tab}
         onChange={(id) => setQuery({ tab: id })}
         idPrefix={ID_PREFIX}
-        aria-label="Settings sections"
+        aria-label="Разделы настроек"
       />
       <TabPanel idPrefix={ID_PREFIX} id={tab} className="settings-panel">
         <TabContent tab={tab} settings={settings} />
@@ -97,17 +97,17 @@ function withSettings(settings: ApiResource<SettingsResponse>, render: (data: Se
     <Card>
       {settings.error ? (
         <EmptyState
-          title="Couldn't load settings"
+          title="Не удалось загрузить настройки"
           description={settings.error}
           action={
             <Button onClick={settings.reload} loading={settings.loading}>
-              Try again
+              Повторить
             </Button>
           }
         />
       ) : (
         <div className="row muted">
-          <Spinner size="sm" /> Loading settings…
+          <Spinner size="sm" /> Загрузка настроек…
         </div>
       )}
     </Card>
