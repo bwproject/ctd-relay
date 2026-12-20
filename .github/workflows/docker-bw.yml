@@ -1,0 +1,90 @@
+name: Docker BW
+
+on:
+  push:
+    branches: [bw]
+    tags: ["bw-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-bw-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout BW build configuration
+        uses: actions/checkout@v4
+        with:
+          ref: bw
+          path: bw
+
+      - name: Checkout original upstream
+        uses: actions/checkout@v4
+        with:
+          repository: ItsLimitlezz/ctd-relay
+          ref: main
+          path: source
+          fetch-depth: 1
+
+      - name: Checkout Russian overlay
+        uses: actions/checkout@v4
+        with:
+          repository: bwproject/ctd-relay
+          ref: rus
+          path: rus
+          fetch-depth: 1
+
+      - name: Apply Russian overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          rsync -a --exclude='.git' rus/ source/
+          echo "Upstream: $(git -C source rev-parse --short HEAD)"
+          echo "Russian overlay: $(git -C rus rev-parse --short HEAD)"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/bwproject/ctd-relay
+          tags: |
+            type=raw,value=latest
+            type=raw,value=bw
+            type=ref,event=branch
+            type=ref,event=tag
+            type=sha,prefix=sha-
+          labels: |
+            org.opencontainers.image.title=CTD Relay ProjectBW
+            org.opencontainers.image.description=Русская сборка CTD Relay от ProjectBW
+            org.opencontainers.image.licenses=AGPL-3.0-only
+
+      - name: Build and push multi-architecture image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./source
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
