@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button
             type="button"
             className="icon-btn nav-toggle"
-            aria-label={navOpen ? 'Закрыть меню' : 'Открыть меню'}
+            aria-label={navOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={navOpen}
             aria-controls="main-nav"
             onClick={() => setNavOpen((o) => !o)}
@@ -59,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="brand-text">CTD Relay</span>
           </Link>
           <ProfileSwitcher />
-          <nav id="main-nav" className={cx('nav', navOpen && 'is-open')} aria-label="Главная навигация">
+          <nav id="main-nav" className={cx('nav', navOpen && 'is-open')} aria-label="Main">
             {items.map((r) => (
               <Link key={r.name} to={r.path} className="nav-link" aria-current={route.name === r.name ? 'page' : undefined}>
                 {r.label}
@@ -68,7 +68,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {user && (
               <div className="nav-mobile-footer">
                 <span className="muted small truncate">
-                  Вы вошли как <strong>{user.username}</strong> ({user.role})
+                  Signed in as <strong>{user.username}</strong> ({user.role})
                 </span>
                 <Button size="sm" onClick={() => void logout()}>
                   Log out
@@ -141,13 +141,13 @@ function AppFooter() {
 }
 
 const STATUS_UI: Record<SessionStatus, { label: string; tone: Tone; pulse: boolean }> = {
-  offline: { label: 'Не в сети', tone: 'neutral', pulse: false },
-  starting: { label: 'Запуск', tone: 'warn', pulse: true },
+  offline: { label: 'Offline', tone: 'neutral', pulse: false },
+  starting: { label: 'Starting', tone: 'warn', pulse: true },
   live: { label: 'LIVE', tone: 'live', pulse: true },
-  stopping: { label: 'Остановка', tone: 'warn', pulse: true },
+  stopping: { label: 'Stopping', tone: 'warn', pulse: true },
 };
 
-export const TEST_MODE_TITLE = 'Тестовый режим включён: трансляции скрыты там, где платформа это поддерживает; платформы без тестового режима пропускаются.';
+export const TEST_MODE_TITLE = 'Test mode is on: streams are private where the platform allows it; platforms without a test mode are skipped.';
 
 /** Orange "TEST MODE" pill in the top bar while session test mode is on (links to the dashboard). */
 export function TestModeIndicator() {
@@ -176,7 +176,7 @@ export function LiveIndicator() {
   const now = useNow(live ? 1000 : null);
 
   if (!connected) {
-    const label = connections === 0 ? 'Подключение…' : 'Повторное подключение…';
+    const label = connections === 0 ? 'Connecting…' : 'Reconnecting…';
     return (
       <span className="live-pill is-warn" title="Live updates from the server are unavailable" role="status">
         <StatusDot tone="warn" pulse />
@@ -187,7 +187,7 @@ export function LiveIndicator() {
   const ui = STATUS_UI[session?.status ?? 'offline'];
   const whose = current ? ` (${current.name})` : '';
   return (
-    <Link to="/" className={cx('live-pill', live && 'is-live')} title={`Статус трансляции${whose}`} aria-label={`Статус трансляции${whose}: ${ui.label}`}>
+    <Link to="/" className={cx('live-pill', live && 'is-live')} title={`Stream status${whose}`} aria-label={`Stream status${whose}: ${ui.label}`}>
       <StatusDot tone={ui.tone} pulse={ui.pulse} />
       {ui.label}
       {live && <span className="live-elapsed">{formatDuration(elapsedSeconds(session?.startedAt, now))}</span>}
@@ -238,7 +238,7 @@ function UserMenu({ username, role, onLogout }: { username: string; role: string
             <div className="truncate">
               <strong>{username}</strong>
             </div>
-            <div className="muted small">{role === 'admin' ? 'Администратор' : 'Оператор'}</div>
+            <div className="muted small">{role === 'admin' ? 'Administrator' : 'Operator'}</div>
           </div>
           <Link to="/profile" className="menu-item" role="menuitem">
             Profile &amp; security
