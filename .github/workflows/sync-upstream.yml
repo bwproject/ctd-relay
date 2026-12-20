@@ -1,0 +1,49 @@
+name: Keep main in sync with upstream
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: upstream-main-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main with history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Rebase local sync automation on upstream main
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          before="$(git rev-parse HEAD)"
+          git remote add upstream https://github.com/ItsLimitlezz/ctd-relay.git
+          git fetch upstream main
+          git rebase upstream/main
+          after="$(git rev-parse HEAD)"
+          if [ "$before" = "$after" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "main is already up to date"
+          else
+            git push --force-with-lease origin HEAD:refs/heads/main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "main has been updated from upstream"
+          fi
+
+      - name: Rebuild BW Docker image
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run docker-bw.yml --repo bwproject/ctd-relay --ref bw
