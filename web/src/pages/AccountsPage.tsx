@@ -167,7 +167,7 @@ export default function AccountsPage() {
     body = accounts.error ? (
       <Card>
         <EmptyState
-          title="Не удалось загрузить аккаунты"
+          title="Couldn't load accounts"
           description={accounts.error}
           action={
             <Button onClick={accounts.reload} loading={accounts.loading}>
@@ -179,7 +179,7 @@ export default function AccountsPage() {
     ) : (
       <Card>
         <div className="row muted">
-          <Spinner size="sm" /> Загрузка аккаунтов…
+          <Spinner size="sm" /> Loading accounts…
         </div>
       </Card>
     );
@@ -188,8 +188,8 @@ export default function AccountsPage() {
       <Card>
         <EmptyState
           icon={<ShieldIcon />}
-          title="Нет подключённых аккаунтов"
-          description="Подключите аккаунты платформ, на которых вы ведёте трансляции. Приложение получит ключи потоков, синхронизирует названия, прочитает чат и запустит эфир там, где у платформы нет API."
+          title="No accounts connected"
+          description="Connect the accounts you stream to. The app then gets stream keys, keeps the title in sync, reads chat and presses Go Live where a platform has no API."
           action={addButton}
         />
       </Card>
@@ -225,10 +225,10 @@ export default function AccountsPage() {
     <div className="page">
       <div className="page-header">
         <div>
-          <h1>Аккаунты</h1>
+          <h1>Accounts</h1>
           <p>
-            Учётные записи платформ этого профиля используются для ключей потоков, названий, чата и запуска эфира. Подключение настраивается через
-            developer apps in <Link to="/settings?tab=apps">Настройки → Приложения разработчика</Link>, shared by every profile.
+            This profile's platform logins, used for stream keys, titles, chat and going live. They connect through the
+            developer apps in <Link to="/settings?tab=apps">Settings → Developer apps</Link>, shared by every profile.
           </p>
           <ProfileTag className="page-profile" />
         </div>
@@ -237,9 +237,9 @@ export default function AccountsPage() {
 
       {platforms.error && !platforms.data && (
         <div className="alert alert-warn row-between" role="alert">
-          <span>Не удалось загрузить список платформ: {platforms.error}</span>
+          <span>Couldn't load the platform list: {platforms.error}</span>
           <Button size="sm" onClick={platforms.reload} loading={platforms.loading}>
-            Повторить
+            Retry
           </Button>
         </div>
       )}
