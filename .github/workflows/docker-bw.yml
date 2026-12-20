@@ -33,21 +33,31 @@ jobs:
           path: source
           fetch-depth: 1
 
-      - name: Checkout Russian overlay
+      - name: Checkout Russian overlay history
         uses: actions/checkout@v4
         with:
           repository: bwproject/ctd-relay
           ref: rus
           path: rus
-          fetch-depth: 1
+          fetch-depth: 0
 
-      - name: Apply Russian overlay
+      - name: Apply only Russian overlay changes
         shell: bash
         run: |
           set -euo pipefail
-          rsync -a --exclude='.git' rus/ source/
+          git -C rus remote add upstream https://github.com/ItsLimitlezz/ctd-relay.git
+          git -C rus fetch upstream main
+          base="$(git -C rus merge-base HEAD upstream/main)"
+          git -C rus diff --binary "$base" HEAD > /tmp/rus-overlay.patch
+          if [ -s /tmp/rus-overlay.patch ]; then
+            git -C source apply --check /tmp/rus-overlay.patch
+            git -C source apply /tmp/rus-overlay.patch
+          fi
           echo "Upstream: $(git -C source rev-parse --short HEAD)"
-          echo "Russian overlay: $(git -C rus rev-parse --short HEAD)"
+          echo "Russian overlay base: ${base:0:7}"
+          echo "Russian overlay head: $(git -C rus rev-parse --short HEAD)"
+          echo "Overlay files:"
+          git -C rus diff --name-only "$base" HEAD
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
