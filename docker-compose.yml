@@ -19,7 +19,7 @@ name: ctd-multi-stream
 services:
   ctd-multi-stream:
     # Prebuilt multi-arch image (amd64 + arm64) from GitHub Container Registry. To use it, set in .env:
-    #   CTD_IMAGE=ghcr.io/itslimitlezz/ctd-relay:latest
+    #   CTD_IMAGE=ghcr.io/bwproject/ctd-relay:latest
     # Without CTD_IMAGE, Compose builds the image from this checkout (`build: .`).
     image: ${CTD_IMAGE:-ctd-multi-stream:local}
     build: .
