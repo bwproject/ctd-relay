@@ -71,7 +71,7 @@ export default function ProfilesPage() {
   const closeModal = () => setModal(null);
   const newButton = (
     <Button variant="primary" icon={<PlusIcon width={16} height={16} />} onClick={() => setModal({ kind: 'create' })}>
-      New profile
+      Создать профиль
     </Button>
   );
 
@@ -79,10 +79,10 @@ export default function ProfilesPage() {
     <div className="page">
       <div className="page-header">
         <div>
-          <h1>Profiles</h1>
+          <h1>Профили</h1>
           <p>
-            Independent streaming set-ups, e.g. your personal channel and a club night. Each has its own accounts, destinations,
-            title, OBS stream keys, test mode and chat, and several can be live at the same time.
+            Независимые конфигурации трансляций — например, личный канал и клубный эфир. У каждого профиля свои аккаунты, направления вещания,
+            название, ключи OBS, тестовый режим и чат. Несколько профилей могут вести эфир одновременно.
           </p>
         </div>
         {newButton}
@@ -92,9 +92,9 @@ export default function ProfilesPage() {
         <Card>
           {loadError ? (
             <EmptyState
-              title="Couldn't load the profiles"
+              title="Не удалось загрузить профили"
               description={loadError}
-              action={<Button onClick={() => void refresh().then(() => setLoadError(null), (err: unknown) => setLoadError(errorMessage(err)))}>Try again</Button>}
+              action={<Button onClick={() => void refresh().then(() => setLoadError(null), (err: unknown) => setLoadError(errorMessage(err)))}>Повторить</Button>}
             />
           ) : (
             <div className="row muted">
