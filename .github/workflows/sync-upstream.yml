@@ -1,0 +1,54 @@
+name: Sync upstream main
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-upstream-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fast-forward main from upstream
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/ItsLimitlezz/ctd-relay.git
+          git fetch upstream main
+          if git merge-base --is-ancestor HEAD upstream/main; then
+            if [ "$(git rev-parse HEAD)" = "$(git rev-parse upstream/main)" ]; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "main is already up to date"
+            else
+              git push origin upstream/main:refs/heads/main
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "main fast-forwarded to upstream"
+            fi
+          elif git merge-base --is-ancestor upstream/main HEAD; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "main is ahead of upstream; no reset performed"
+          else
+            echo "::error::main and upstream/main diverged. Refusing to force-push or overwrite changes."
+            exit 1
+          fi
+
+      - name: Trigger BW Docker rebuild
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run docker-bw.yml --ref bw
