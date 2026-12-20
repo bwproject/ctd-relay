@@ -218,7 +218,8 @@ function scan(root: Node): void {
 
 /** Install once before React mounts. MutationObserver covers lazy pages and live updates. */
 export function installRussianLocale(): void {
-  if (document.documentElement.lang === 'ru') return;
+  if (document.documentElement.dataset.projectbwLocaleInstalled === 'true') return;
+  document.documentElement.dataset.projectbwLocaleInstalled = 'true';
   document.documentElement.lang = 'ru';
   scan(document.documentElement);
   const observer = new MutationObserver((records) => {
